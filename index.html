@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Calendário Corporativo 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#14213d;--muted:#5b6578;--line:#e2e6ee;--bg:#f4f6f9;--card:#fff;
+--nac:#c62828;--bh:#1565c0;--ct:#2e7d32;--both:#6a1b9a;--fac:#ffd54f;--wk:#e3e7ee;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#app{max-width:1560px;margin:0 auto;padding:18px 18px 28px}
+header h1{font-size:clamp(20px,3vw,30px);letter-spacing:.06em;font-weight:800}
+header p{color:var(--muted);font-size:clamp(11px,1.4vw,13px);letter-spacing:.12em;font-weight:600}
+header{border-left:5px solid var(--ink);padding-left:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.actions button{border:1px solid var(--ink);background:var(--card);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.actions button.primary{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;border-top:4px solid var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.06)}
+.kpi b{font-size:26px;display:block;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;font-weight:700}
+.kpi small{display:block;color:var(--muted);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend button{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 12px 4px 7px;font-size:12px}
+.legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);font-weight:700}
+.sw{width:13px;height:13px;border-radius:4px;display:inline-block;flex:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px rgba(20,33,61,.06);padding:10px 10px 8px;display:flex;flex-direction:column}
+.month h2{font-size:14px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:4px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wd{font-size:10.5px;font-weight:700;color:var(--muted);padding:2px 0}
+.wd.we{background:var(--wk);border-radius:5px;color:var(--ink)}
+.d{height:26px;display:flex;align-items:center;justify-content:center;font-size:12.5px;border-radius:6px;border:0;background:none;font-variant-numeric:tabular-nums;width:100%}
+.d.we{background:var(--wk)}
+button.d{font-weight:800;cursor:pointer}
+.t-nac{background:var(--nac)!important;color:#fff!important}
+.t-bh{background:var(--bh)!important;color:#fff!important}
+.t-ct{background:var(--ct)!important;color:#fff!important}
+.t-both{background:var(--both)!important;color:#fff!important}
+.t-fac{background:var(--fac)!important;color:#2b2100!important}
+.evs{list-style:none;margin-top:6px;border-top:1px solid var(--line);padding-top:4px;min-height:58px}
+.evs button{display:flex;gap:6px;align-items:center;border:0;background:none;text-align:left;font-size:11.5px;width:100%;padding:1px 0}
+.evs button:hover{text-decoration:underline}
+.evs .sw{width:9px;height:9px;border-radius:3px}
+.t-vac{background:#b2ebf2!important;color:#00474f!important;box-shadow:inset 0 0 0 1.5px #00838f}
+.has-vac{box-shadow:0 0 0 2px #00838f}
+.dim{opacity:.16}
+details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px}
+summary{font-weight:700;cursor:pointer}
+details ul{margin:8px 0 0 18px}
+details li{margin-bottom:5px}
+a{color:var(--bh);overflow-wrap:anywhere}
+dialog{border:0;border-radius:16px;padding:0;width:min(440px,92vw);margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(20,33,61,.45)}
+.dh{padding:14px 18px;color:#fff}
+.dh h3{font-size:18px}
+.db{padding:14px 18px 18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+dt{color:var(--muted);font-weight:700}
+.db button{margin-top:14px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:9px;padding:7px 18px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;width:max-content;max-width:92vw;z-index:9}
+#toast[hidden]{display:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}#app{padding:12px}.d{height:36px;font-size:14px}.evs{min-height:0}.evs button{font-size:13px;padding:4px 0}}
+#sim{margin:0 0 8px;border-color:#00838f}
+#sim summary{color:#00474f;font-size:13.5px}
+.sf{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:flex-end}
+.sf label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.sf input,.sf select,#mail textarea,#mail input{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #b9c1d0;border-radius:8px;padding:6px 8px}
+.sf fieldset{border:1px solid var(--line);border-radius:10px;padding:6px 10px 8px;display:flex;gap:8px;flex-wrap:wrap}
+.sf legend{font-size:12px;font-weight:800;padding:0 4px}
+.sf input[type=number]{width:76px}
+.sbtn{border:1px solid var(--ink);background:var(--card);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.res div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.55}
+.warn{color:#8a4b00;font-weight:700}
+.ok{color:#1b5e20;font-weight:700}
+#mail{display:grid;gap:6px;margin-top:10px}
+#mail[hidden]{display:none}
+#mail textarea{min-height:250px;width:100%;resize:vertical}
+.fine{color:var(--muted);font-size:11.5px;margin-top:8px}
+#print{display:none}
+@page{size:420mm 297mm;margin:0}
+@media(min-width:1101px){#app{padding:10px 18px}header h1{font-size:24px}.bar{margin:8px 0}.kpi{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-content:center;padding:3px 12px}.kpi b{font-size:24px;grid-row:span 2;align-self:center}.kpi small{font-size:10.5px}.legend{margin:6px 0}.grid{gap:8px}.month{padding:6px 10px 4px}.month h2{font-size:13px;margin-bottom:1px}.d{height:21px;font-size:12px}.wd{padding:0}.evs{margin-top:3px;padding-top:2px;min-height:50px}.evs button{font-size:11px;padding:0}details{margin-top:8px;padding:6px 14px}}
+@media print{
+ html,body{background:#fff}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #app,dialog,#toast{display:none!important}
+ #print{display:block;width:420mm;height:296mm;overflow:hidden}
+ #print svg{display:block;width:420mm;height:296mm}
+}
+</style>
+</head>
+<body>
+<main id="app">
+ <header>
+  <h1>CALENDÁRIO CORPORATIVO 2027</h1>
+  <p>FERIADOS NACIONAIS E MUNICIPAIS<br> BELO HORIZONTE | CONTAGEM - MG</p>
+ </header>
+ <div class="bar">
+  <div class="seg" id="filters" role="group" aria-label="Filtro"></div>
+  <label class="chk"><input type="checkbox" id="showFac" checked> Mostrar pontos facultativos</label>
+  <label class="chk"><input type="checkbox" id="showVac" checked> Mostrar férias</label>
+  <div class="actions">
+   <button class="primary" id="bPrint">IMPRIMIR CALENDÁRIO</button>
+   <button id="bPdf">Exportar PDF</button>
+   <button id="bPng">Exportar PNG</button>
+   <button id="bIcs">Exportar ICS</button>
+  </div>
+ </div>
+ <section class="kpis" id="kpis" aria-live="polite"></section>
+ <div class="legend" id="legend" role="group" aria-label="Legenda: clique para destacar"></div>
+ <details id="sim" open>
+  <summary>Simular férias (2 períodos)</summary>
+  <div class="sf">
+   <label>Seu nome (opcional)<input id="sName" maxlength="60" autocomplete="name"></label>
+   <label>Cidade de trabalho<select id="sCity"><option value="bh">Belo Horizonte</option><option value="ct">Contagem</option></select></label>
+   <fieldset><legend>1º período</legend><label>Início<input type="date" id="s0" min="2027-01-01" max="2027-12-31"></label><label>Dias<input type="number" id="n0" min="5" max="30"></label></fieldset>
+   <fieldset><legend>2º período</legend><label>Início<input type="date" id="s1" min="2027-01-01" max="2027-12-31"></label><label>Dias<input type="number" id="n1" min="5" max="30"></label></fieldset>
+   <button type="button" class="sbtn" id="bMail">Gerar e-mail</button>
+   <button type="button" class="sbtn" id="bClear">Limpar</button>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <div id="mail" hidden>
+   <input id="mSubj" aria-label="Assunto do e-mail">
+   <textarea id="mBody" aria-label="Texto do e-mail"></textarea>
+   <div><button type="button" class="sbtn" id="bCopy">Copiar e-mail</button></div>
+  </div>
+  <p class="fine">Simulação orientativa, não substitui a aprovação do RH ou gestor. Regras conferidas: até 30 dias; um período com pelo menos 14 dias e nenhum com menos de 5; início fora dos 2 dias que antecedem feriado ou o descanso semanal (considerado o domingo). Escalas diferentes e convenção coletiva podem mudar o resultado. Suas datas ficam salvas apenas neste navegador.</p>
+ </details>
+ <section class="grid" id="grid"></section>
+ <details>
+  <summary>Notas, critérios e fontes (conferidos em 17/12/2026)</summary>
+  <ul>
+   <li><b>Sexta-feira da Paixão (26/03)</b> aparece como nacional, como no calendário federal. Juridicamente é feriado religioso previsto em lei municipal, tanto em BH quanto em Contagem.</li>
+   <li><b>08/12</b> é feriado em BH, mas <b>não</b> em Contagem: o inciso IV da Lei 3.484/2001 foi revogado pela Lei 4.930/2018.</li>
+   <li><b>20/11</b> também consta da lei de BH; é contado uma única vez, como nacional.</li>
+   <li><b>Pontos facultativos</b> não são feriados. Não localizamos os decretos municipais de 2027; as datas de Carnaval e Cinzas devem ser reconfirmadas quando forem publicados, assim como eventuais emendas (ex.: 28/05, 24/12 e 31/12).</li>
+   <li>Base nacional: Leis 662/1949, 6.802/1980, 10.607/2002 e 14.759/2023.</li>
+   <li>Belo Horizonte: Lei 11.397/2022, Anexo V, citada na <a href="https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf" target="_blank" rel="noopener">Portaria Conjunta TJMG 1.798/2026</a>.</li>
+   <li>Contagem: <a href="https://portalpmc.contagem.mg.gov.br/exibicao/legislacao_leitura_livre.php?legislacao=207319" target="_blank" rel="noopener">Lei 3.484/2001 (portal da Prefeitura)</a>.</li>
+  </ul>
+ </details>
+</main>
+<div id="print" aria-hidden="true"></div>
+<dialog id="dlg" aria-labelledby="dTitle">
+ <div class="dh" id="dHead"><h3 id="dTitle"></h3></div>
+ <div class="db"><dl id="dBody"></dl><button id="dClose">Fechar</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const YEAR=2027;
+const MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const WD=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const WDL=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
+const TYPES={
+ nac:{label:"Feriado nacional",legend:"Nacional",color:"#c62828",ink:"#ffffff",city:"Belo Horizonte e Contagem (todo o país)"},
+ bh:{label:"Feriado municipal",legend:"Só Belo Horizonte",color:"#1565c0",ink:"#ffffff",city:"Belo Horizonte"},
+ ct:{label:"Feriado municipal",legend:"Só Contagem",color:"#2e7d32",ink:"#ffffff",city:"Contagem"},
+ both:{label:"Feriado municipal nas duas cidades",legend:"BH e Contagem",color:"#6a1b9a",ink:"#ffffff",city:"Belo Horizonte e Contagem"},
+ fac:{label:"Ponto facultativo (não é feriado)",legend:"Ponto facultativo",color:"#ffd54f",ink:"#2b2100",city:"Belo Horizonte e Contagem, conforme decreto de cada órgão"}
+};
+const WEEKEND={color:"#e3e7ee",legend:"Fim de semana"};
+const L662="Lei 662/1949 e Lei 10.607/2002";
+const EVENTS=[
+ ["01-01","Confraternização Universal","nac",L662],
+ ["02-08","Carnaval","fac","Decreto municipal (2027 ainda não localizado)"],
+ ["02-09","Carnaval","fac","Decreto municipal (2027 ainda não localizado)"],
+ ["02-10","Quarta-feira de Cinzas","fac","Decreto municipal (2027 ainda não localizado); costuma valer só até as 14h"],
+ ["03-19","Jubileu de Nossa Senhora das Dores","ct","Contagem: Lei 3.484/2001"],
+ ["03-26","Paixão de Cristo","nac","Calendário federal; leis municipais 11.397/2022 (BH) e 3.484/2001 (Contagem)"],
+ ["04-21","Tiradentes","nac",L662],
+ ["05-01","Dia do Trabalho","nac",L662],
+ ["05-27","Corpus Christi","both","BH: Lei 11.397/2022; Contagem: Lei 3.484/2001"],
+ ["08-15","Assunção de Nossa Senhora","bh","Belo Horizonte: Lei 11.397/2022"],
+ ["09-07","Independência do Brasil","nac",L662],
+ ["10-12","Nossa Senhora Aparecida","nac","Lei 6.802/1980"],
+ ["11-02","Finados","nac",L662],
+ ["11-15","Proclamação da República","nac",L662],
+ ["11-20","Consciência Negra","nac","Lei 14.759/2023"],
+ ["12-08","Imaculada Conceição","bh","Belo Horizonte: Lei 11.397/2022"],
+ ["12-25","Natal","nac",L662]
+].map(([md,name,type,basis])=>{const[m,d]=md.split("-").map(Number);return{m:m-1,d,name,type,basis,wd:weekday(m-1,d),iso:`${YEAR}-${md}`}});
+
+/* Férias: início (mês 0-11, dia) e duração em dias corridos */
+const VACATION={color:"#b2ebf2",ink:"#00474f",edge:"#00838f",legend:"Férias"};
+const DEFAULT_SIM={"name": "", "city": "bh", "p": [{"start": "", "days": 15}, {"start": "", "days": 15}]},SIM_KEY="cal2027-equipe";
+let VAC=[];
+const DAY=864e5;
+const holidayAt=(t,city)=>t===Date.UTC(YEAR+1,0,1)?{name:"Confraternização Universal"}:EVENTS.find(e=>e.type!=="fac"&&e.type!==(city==="bh"?"ct":"bh")&&Date.UTC(YEAR,e.m,e.d)===t);
+const weekendAt=t=>new Date(t).getUTCDay()%6===0;
+const offAt=(t,city)=>weekendAt(t)||!!holidayAt(t,city);
+const short=t=>{const x=new Date(t);return`${pad(x.getUTCDate())}/${pad(x.getUTCMonth()+1)}${x.getUTCFullYear()!==YEAR?"/"+x.getUTCFullYear():""} (${WD[(x.getUTCDay()+6)%7]})`};
+function buildVac(){
+ const city=state.sim.city;
+ VAC=state.sim.p.map((q,i)=>{
+  const start=Date.parse(q.start+"T00:00:00Z"),days=Math.floor(Number(q.days));
+  if(!q.start||Number.isNaN(start)||new Date(start).getUTCFullYear()!==YEAR||!(days>=1&&days<=30))return null;
+  const end=start+(days-1)*DAY,back=end+DAY;
+  let ret=back;while(offAt(ret,city))ret+=DAY;
+  let from=start;while(offAt(from-DAY,city))from-=DAY;
+  const lost=[];for(let t=start;t<=end;t+=DAY){const h=holidayAt(t,city);if(h&&!weekendAt(t))lost.push(`${short(t)} ${h.name}`)}
+  const alerts=[];
+  if(days<5)alerts.push("Período menor que 5 dias.");
+  if(offAt(start,city))alerts.push("Começa em fim de semana ou feriado.");
+  else{const near=[start+DAY,start+2*DAY].find(t=>new Date(t).getUTCDay()===0||holidayAt(t,city));
+   if(near)alerts.push(`Início vedado: está nos 2 dias antes de ${holidayAt(near,city)?"feriado":"domingo"} em ${short(near)}.`)}
+  if(end>Date.UTC(YEAR,11,31))alerts.push("Parte cai em 2028 e não aparece no calendário.");
+  return{i,name:`${i+1}º período`,days,start,end,back,ret,from,rest:Math.round((ret-from)/DAY),lost,alerts};
+ }).filter(Boolean);
+}
+function generalAlerts(){
+ const out=[],total=VAC.reduce((a,p)=>a+p.days,0);
+ if(total>30)out.push(`Soma de ${total} dias: o limite é 30.`);
+ if(VAC.length===2){
+  if(VAC[0].start<=VAC[1].end&&VAC[1].start<=VAC[0].end)out.push("Os dois períodos se sobrepõem.");
+  if(Math.max(VAC[0].days,VAC[1].days)<14)out.push("Um dos períodos precisa ter pelo menos 14 dias.");
+ }
+ return{out,total};
+}
+const vacOn=(m,d)=>{const t=Date.UTC(YEAR,m,d);return state.showVac?VAC.find(p=>t>=p.start&&t<=p.end):undefined};
+const full=t=>{const x=new Date(t);return`${pad(x.getUTCDate())}/${pad(x.getUTCMonth()+1)}/${YEAR} (${WDL[(x.getUTCDay()+6)%7]})`};
+/* Lista de cada mês: feriados e trechos de férias em ordem de data */
+function monthItems(m,v){
+ const items=v.filter(e=>e.m===m).map(e=>({day:e.d,color:TYPES[e.type].color,type:e.type,short:`${pad(e.d)} · ${e.name}`,long:`${pad(e.d)} (${WD[e.wd]}) · ${e.name}`,open:()=>detail(e)}));
+ if(state.showVac)VAC.forEach(p=>{
+  const a=Math.max(p.start,Date.UTC(YEAR,m,1)),b=Math.min(p.end,Date.UTC(YEAR,m,daysIn(m)));
+  if(a>b)return;
+  const da=new Date(a).getUTCDate(),text=`${pad(da)} a ${pad(new Date(b).getUTCDate())} · Férias, ${p.name}`;
+  items.push({day:da,color:VACATION.edge,type:"vac",short:text,long:text,open:()=>detailVac(p)});
+ });
+ return items.sort((x,y)=>x.day-y.day);
+}
+
+const FILTERS={all:"Todos os feriados",bh:"Belo Horizonte",ct:"Contagem",nac:"Apenas nacionais",fac:"Pontos facultativos"};
+const state={filter:"all",showFac:true,showVac:true,hl:null,sim:null};
+
+function weekday(m,d){return(new Date(Date.UTC(YEAR,m,d)).getUTCDay()+6)%7}
+function daysIn(m){return new Date(Date.UTC(YEAR,m+1,0)).getUTCDate()}
+const pad=n=>String(n).padStart(2,"0");
+const br=e=>`${pad(e.d)}/${pad(e.m+1)}`;
+
+function visible(){
+ const f=state.filter;
+ return EVENTS.filter(e=>{
+  if(f==="nac")return e.type==="nac";
+  if(f==="fac")return e.type==="fac";
+  if(e.type==="fac")return state.showFac;
+  if(f==="bh")return e.type!=="ct";
+  if(f==="ct")return e.type!=="bh";
+  return true;
+ });
+}
+/* Indicadores: contam datas distintas; "null" = fora do filtro */
+function indicators(){
+ const v=visible(),f=state.filter,n=l=>new Set(l.map(e=>e.iso)).size;
+ const hol=v.filter(e=>e.type!=="fac");
+ const split=(t,one,many)=>{const a=n(hol.filter(e=>e.type===t)),b=n(hol.filter(e=>e.type==="both"));return`${a} ${a===1?one:many} + ${b} em comum (roxo)`};
+ return[
+  ["Feriados nacionais",n(hol.filter(e=>e.type==="nac")),"inclui 26/03","nac"],
+  ["Municipais de BH",f==="ct"||f==="nac"||f==="fac"?null:n(hol.filter(e=>e.type==="bh"||e.type==="both")),split("bh","azul","azuis"),"bh"],
+  ["Municipais de Contagem",f==="bh"||f==="nac"||f==="fac"?null:n(hol.filter(e=>e.type==="ct"||e.type==="both")),split("ct","verde","verdes"),"ct"],
+  ["Datas com feriado",n(hol),"sem duplicidade",""],
+  ["Feriados em dias úteis",n(hol.filter(e=>e.wd<5)),"de segunda a sexta",""]
+ ];
+}
+
+/* ---------- Tela ---------- */
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x}
+function swatch(color){const s=el("span","sw");s.style.background=color;return s}
+
+function render(){
+ buildVac();renderSim();
+ const v=visible(),map=new Map(v.map(e=>[e.m+"-"+e.d,e]));
+ const dim=t=>state.hl&&state.hl!==t;
+ [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.filter));
+ $("showFac").checked=state.showFac;
+ $("showVac").checked=state.showVac;
+ $("showFac").disabled=state.filter==="nac"||state.filter==="fac";
+ $("kpis").replaceChildren(...indicators().map(([label,val,hint,type])=>{
+  const c=el("div","kpi");if(type)c.style.borderTopColor=TYPES[type].color;
+  c.append(el("b",null,val===null?"—":val),el("span",null,label),el("small",null,val===null?"fora do filtro":hint));return c;
+ }));
+ [...$("legend").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===state.hl));
+ $("grid").replaceChildren(...MONTHS.map((name,m)=>{
+  const card=el("article","month");card.append(el("h2",null,name));
+  const g=el("div","days");
+  WD.forEach((w,i)=>g.append(el("div","wd"+(i>4?" we":""),w)));
+  const off=weekday(m,1),n=daysIn(m);
+  for(let i=0;i<42;i++){
+   const d=i-off+1;
+   if(d<1||d>n){g.append(el("div","d"));continue}
+   const we=i%7>4,e=map.get(m+"-"+d),p=vacOn(m,d);
+   let cell;
+   if(e){
+    cell=el("button",`d t-${e.type}`,d);cell.type="button";
+    cell.title=e.name;cell.setAttribute("aria-label",`${br(e)}, ${WDL[e.wd]}: ${e.name} (${TYPES[e.type].label})`);
+    cell.onclick=()=>detail(e);
+    if(p)cell.classList.add("has-vac");
+    if(dim(e.type))cell.classList.add("dim");
+   }else if(p){
+    cell=el("button","d t-vac",d);cell.type="button";
+    cell.title="Férias, "+p.name;cell.setAttribute("aria-label",`${pad(d)}/${pad(m+1)}: férias, ${p.name}`);
+    cell.onclick=()=>detailVac(p);
+    if(dim("vac"))cell.classList.add("dim");
+   }else{
+    cell=el("div","d"+(we?" we":""),d);
+    if(dim(we?"we":""))cell.classList.add("dim");
+   }
+   cell.dataset.date=`${YEAR}-${pad(m+1)}-${pad(d)}`;
+   g.append(cell);
+  }
+  const ul=el("ul","evs");
+  monthItems(m,v).forEach(it=>{
+   const li=el("li"),b=el("button");b.type="button";
+   b.append(swatch(it.color),el("span",null,it.short));
+   b.onclick=it.open;if(dim(it.type))li.className="dim";li.append(b);ul.append(li);
+  });
+  card.append(g,ul);return card;
+ }));
+ $("print").innerHTML=svgScene();
+ window.claude?.hot?.snapshot?.(()=>({...state}));
+}
+
+function openDialog(title,color,ink,rows){
+ $("dHead").style.background=color;$("dHead").style.color=ink;
+ $("dTitle").textContent=title;
+ $("dBody").replaceChildren(...rows.flatMap(([k,val])=>[el("dt",null,k),el("dd",null,val)]));
+ $("dlg").showModal();
+}
+function detail(e){
+ const t=TYPES[e.type];
+ openDialog(e.name,t.color,t.ink,[["Data",`${e.d} de ${MONTHS[e.m].toLowerCase()} de ${YEAR} (${br(e)}/${YEAR})`],["Dia da semana",WDL[e.wd]],["Classificação",t.label],["Município",t.city],["Fundamento",e.basis],...(vacOn(e.m,e.d)?[["Férias","Dentro do "+vacOn(e.m,e.d).name]]:[])]);
+}
+function detailVac(p){
+ openDialog("Férias, "+p.name,VACATION.color,VACATION.ink,[["Início",full(p.start)],["Término",full(p.end)],["Retorno ao trabalho",full(p.ret)],["Duração",p.days+" dias corridos"],["Descanso contínuo",`${p.rest} dias, de ${short(p.from)} até a véspera do retorno`],...EVENTS.filter(e=>e.type!=="fac").filter(e=>{const t=Date.UTC(YEAR,e.m,e.d);return t>=p.start&&t<=p.end}).map(e=>["Feriado no período",`${br(e)}, ${e.name}`])]);
+}
+
+/* ---------- Simulador ---------- */
+function renderSim(){
+ const set=(id,val)=>{const x=$(id);if(document.activeElement!==x)x.value=val};
+ set("sName",state.sim.name);set("sCity",state.sim.city);
+ state.sim.p.forEach((q,i)=>{set("s"+i,q.start);set("n"+i,q.days)});
+ const {out,total}=generalAlerts();
+ const card=(title,lines,alerts)=>{const d=el("div");d.append(el("b",null,title));lines.forEach(l=>d.append(el("br"),document.createTextNode(l)));
+  alerts.forEach(a=>d.append(el("br"),el("span","warn","Atenção: "+a)));return d};
+ const cards=VAC.map(p=>card(`${p.name}: ${short(p.start)} a ${short(p.end)}`,[`Retorno ao trabalho: ${short(p.ret)}`,`Descanso contínuo: ${p.rest} dias`,p.lost.length?`Feriado dentro das férias: ${p.lost.join("; ")}`:"Nenhum feriado em dia útil dentro do período"],p.alerts));
+ if(VAC.length){
+  const clean=!out.length&&VAC.every(p=>!p.alerts.length);
+  const c=card(`Total: ${total} dias`,[total<30?`Saldo não programado: ${30-total} dias`:"Saldo não programado: 0"],out);
+  if(clean)c.append(el("br"),el("span","ok","Nenhum alerta nas regras conferidas."));
+  cards.push(c);
+ }else cards.push(card("Escolha a data de início",["O resultado e o calendário se atualizam automaticamente."],[]));
+ $("res").replaceChildren(...cards);
+ if(!VAC.length)$("mail").hidden=true;else if(!$("mail").hidden&&mailSig!==JSON.stringify(state.sim))fillMail();
+}
+let mailSig="";
+function fillMail(){
+ mailSig=JSON.stringify(state.sim);
+ const d=t=>{const x=new Date(t);return`${pad(x.getUTCDate())}/${pad(x.getUTCMonth()+1)}`};
+ const wd=t=>WDL[(new Date(t).getUTCDay()+6)%7].toLowerCase();
+ const list=[...VAC].sort((a,b)=>a.start-b.start);
+ $("mSubj").value=`Solicitação de férias ${YEAR}: ${list.map(p=>`${d(p.start)} a ${d(p.end)}`).join(" e ")}`;
+ $("mBody").value=["Olá, [nome do gestor],","",`Gostaria de solicitar a programação das minhas férias de ${YEAR}${list.length>1?" em dois períodos":""}:`,"",
+  ...list.map((p,i)=>`${i+1}º período: ${d(p.start)} (${wd(p.start)}) a ${d(p.end)} (${wd(p.end)}), ${p.days} dias corridos, com retorno em ${d(p.ret)} (${wd(p.ret)}).`),
+  "","Antes de cada período, organizo a passagem das atividades. Se as datas impactarem a equipe, podemos avaliar ajustes.","","Pode confirmar a aprovação?","","Obrigado(a),",state.sim.name||"[seu nome]"].join("\n");
+}
+function saveSim(){try{localStorage.setItem(SIM_KEY,JSON.stringify(state.sim))}catch{}}
+const blankSim=()=>({name:"",city:"bh",p:[{start:"",days:15},{start:"",days:15}]});
+
+/* ---------- Cena A3 (420 x 297 mm) usada em impressão, PDF e PNG ---------- */
+function scene(g){
+ const v=visible(),map=new Map(v.map(e=>[e.m+"-"+e.d,e])),ink="#14213d",mut="#5b6578",line="#d8dde7";
+ g.rect(0,0,420,297,{fill:"#ffffff"});
+ g.rect(8,7,1.6,19,{fill:ink});
+ g.text("CALENDÁRIO CORPORATIVO 2027",13,15,{size:8.6,bold:true,color:ink});
+ g.text("FERIADOS NACIONAIS E MUNICIPAIS",13,20.6,{size:3.4,bold:true,color:mut});
+ g.text("BELO HORIZONTE | CONTAGEM - MG",13,25,{size:3.4,bold:true,color:mut});
+ indicators().forEach(([label,val,hint],i)=>{
+  const x=182+i*46.2;
+  g.rect(x,7,44,19,{stroke:line,r:2});
+  g.text(val===null?"—":String(val),x+22,17,{size:7.6,bold:true,color:ink,align:"center"});
+  g.text(label,x+22,21.3,{size:2.9,bold:true,color:ink,align:"center"});
+  g.text(val===null?"fora do filtro":hint,x+22,24.6,{size:2.5,color:mut,align:"center"});
+ });
+ let x=8;
+ [...Object.values(TYPES),WEEKEND,...(state.showVac?[VACATION]:[])].forEach(t=>{
+  g.rect(x,29.6,4,4,{fill:t.color,r:1});g.text(t.legend,x+5.6,32.8,{size:3.2,color:ink});
+  x+=t.legend.length*1.7+13;
+ });
+ g.text((state.showVac&&VAC.length&&state.sim.name?`Férias de ${state.sim.name.slice(0,40)}   |   `:"")+"Filtro: "+FILTERS[state.filter]+(["all","bh","ct"].includes(state.filter)&&!state.showFac?" (sem pontos facultativos)":""),412,32.8,{size:3.2,bold:true,color:ink,align:"right"});
+ const W=98,H=81.5,cw=13.2;
+ MONTHS.forEach((name,m)=>{
+  const X=8+(m%4)*(W+4),Y=36.5+Math.floor(m/4)*(H+3);
+  g.rect(X,Y,W,H,{stroke:line,r:2.5});
+  g.text(name.toUpperCase(),X+3.5,Y+6,{size:4.2,bold:true,color:ink});
+  WD.forEach((w,i)=>{
+   const cx=X+2.8+i*cw;
+   if(i>4)g.rect(cx+.3,Y+8,cw-.6,5,{fill:WEEKEND.color,r:1});
+   g.text(w,cx+cw/2,Y+11.6,{size:2.9,bold:true,color:i>4?ink:mut,align:"center"});
+  });
+  const off=weekday(m,1);
+  for(let d=1;d<=daysIn(m);d++){
+   const i=off+d-1,cx=X+2.8+(i%7)*cw,cy=Y+13.8+Math.floor(i/7)*7,e=map.get(m+"-"+d);
+   const p=vacOn(m,d),fill=e?TYPES[e.type].color:p?VACATION.color:(i%7>4?WEEKEND.color:null);
+   if(fill)g.rect(cx+.3,cy+.3,cw-.6,6.4,{fill,stroke:p?VACATION.edge:undefined,r:1.3});
+   g.text(String(d),cx+cw/2,cy+4.7,{size:3.5,bold:!!(e||p),color:e?TYPES[e.type].ink:p?VACATION.ink:ink,align:"center"});
+  }
+  g.rect(X+3,Y+56.8,W-6,.25,{fill:line});
+  monthItems(m,v).forEach((it,k)=>{
+   const y=Y+62+k*5.4;
+   g.rect(X+3.5,y-2.6,2.8,2.8,{fill:it.color,r:.7});
+   g.text(it.long,X+8,y,{size:3.2,color:ink});
+  });
+ });
+ g.text("Pontos facultativos não são feriados e dependem de decreto. 08/12 é feriado em BH, não em Contagem (Lei 4.930/2018). 26/03 é religioso, tratado como nacional. Conferido em 17/12/2026.",8,292.5,{size:2.8,color:mut});
+}
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function svgScene(){
+ const out=[];
+ scene({
+  rect(x,y,w,h,o){out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r||0}" fill="${o.fill||"none"}"${o.stroke?` stroke="${o.stroke}" stroke-width=".3"`:""}/>`)},
+  text(s,x,y,o){out.push(`<text x="${x}" y="${y}" font-size="${o.size}" font-weight="${o.bold?700:400}" fill="${o.color}" text-anchor="${{center:"middle",right:"end"}[o.align]||"start"}">${esc(s)}</text>`)}
+ });
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" font-family="Helvetica, Arial, sans-serif">${out.join("")}</svg>`;
+}
+function pngBlob(){
+ const S=10,c=el("canvas");c.width=420*S;c.height=297*S;
+ const x2=c.getContext("2d");x2.scale(S,S);
+ const path=(x,y,w,h,r)=>{x2.beginPath();x2.moveTo(x+r,y);x2.arcTo(x+w,y,x+w,y+h,r);x2.arcTo(x+w,y+h,x,y+h,r);x2.arcTo(x,y+h,x,y,r);x2.arcTo(x,y,x+w,y,r);x2.closePath()};
+ scene({
+  rect(x,y,w,h,o){path(x,y,w,h,o.r||0);if(o.fill){x2.fillStyle=o.fill;x2.fill()}if(o.stroke){x2.strokeStyle=o.stroke;x2.lineWidth=.3;x2.stroke()}},
+  text(s,x,y,o){x2.font=`${o.bold?700:400} ${o.size}px Helvetica, Arial, sans-serif`;x2.fillStyle=o.color;x2.textAlign=o.align||"left";x2.fillText(s,x,y)}
+ });
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("canvas")),"image/png"));
+}
+
+/* ---------- PDF vetorial A3, sem bibliotecas ---------- */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,0,222,556,333,1000,556,556,333,1000,667,333,1000,0,611,0,0,222,222,333,333,350,556,1000,333,1000,500,333,944,0,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,0,278,556,500,1000,556,556,333,1000,667,333,1000,0,611,0,0,278,278,500,500,350,556,1000,333,1000,556,333,944,0,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556];
+const ANSI={"\u2014":151,"\u2013":150};
+function pdfBytes(){
+ const K=72/25.4,PW=420*K,PH=297*K,ops=[];
+ const n=v=>+v.toFixed(3);
+ const rgb=h=>[1,3,5].map(i=>n(parseInt(h.slice(i,i+2),16)/255)).join(" ");
+ const codes=s=>[...s].map(ch=>ANSI[ch]||(ch.charCodeAt(0)<256?ch.charCodeAt(0):63));
+ scene({
+  rect(x,y,w,h,o){
+   const X=x*K,Y=PH-(y+h)*K,W=w*K,H=h*K,r=Math.min((o.r||0)*K,W/2,H/2),c=r*.4477;
+   let p;
+   if(!r)p=`${n(X)} ${n(Y)} ${n(W)} ${n(H)} re`;
+   else p=[
+    `${n(X+r)} ${n(Y)} m`,`${n(X+W-r)} ${n(Y)} l`,`${n(X+W-c)} ${n(Y)} ${n(X+W)} ${n(Y+c)} ${n(X+W)} ${n(Y+r)} c`,
+    `${n(X+W)} ${n(Y+H-r)} l`,`${n(X+W)} ${n(Y+H-c)} ${n(X+W-c)} ${n(Y+H)} ${n(X+W-r)} ${n(Y+H)} c`,
+    `${n(X+r)} ${n(Y+H)} l`,`${n(X+c)} ${n(Y+H)} ${n(X)} ${n(Y+H-c)} ${n(X)} ${n(Y+H-r)} c`,
+    `${n(X)} ${n(Y+r)} l`,`${n(X)} ${n(Y+c)} ${n(X+c)} ${n(Y)} ${n(X+r)} ${n(Y)} c h`].join(" ");
+   if(o.fill)ops.push(`${rgb(o.fill)} rg ${p} f`);
+   if(o.stroke)ops.push(`${rgb(o.stroke)} RG ${n(.3*K)} w ${p} S`);
+  },
+  text(s,x,y,o){
+   const c=codes(s),tab=o.bold?HB:HW,size=o.size*K;
+   const width=c.reduce((a,k)=>a+(tab[k-32]||556),0)/1000*size;
+   const X=x*K-(o.align==="center"?width/2:o.align==="right"?width:0);
+   const str=c.map(k=>k===40||k===41||k===92?"\\"+String.fromCharCode(k):String.fromCharCode(k)).join("");
+   ops.push(`BT /F${o.bold?2:1} ${n(size)} Tf ${rgb(o.color)} rg ${n(X)} ${n(PH-y*K)} Td (${str}) Tj ET`);
+  }
+ });
+ const content=ops.join("\n");
+ const font=b=>`<< /Type /Font /Subtype /Type1 /BaseFont /${b} /Encoding /WinAnsiEncoding >>`;
+ const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+  `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
+  font("Helvetica"),font("Helvetica-Bold"),`<< /Length ${content.length} >>\nstream\n${content}\nendstream`];
+ let pdf="%PDF-1.4\n";const off=[];
+ objs.forEach((o,i)=>{off.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xref=pdf.length;
+ pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("");
+ pdf+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ return Uint8Array.from(pdf,ch=>ch.charCodeAt(0));
+}
+
+/* ---------- ICS (RFC 5545) ---------- */
+function icsText(){
+ const txt=s=>s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+ const enc=new TextEncoder();
+ const fold=l=>{let out="",len=0;for(const ch of l){const b=enc.encode(ch).length;if(len+b>75){out+="\r\n ";len=1}out+=ch;len+=b}return out};
+ const day=d=>d.toISOString().slice(0,10).replace(/-/g,"");
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Calendario Corporativo 2027//BH-Contagem//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+txt("Feriados 2027 - "+FILTERS[state.filter])];
+ visible().forEach(e=>{
+  const t=TYPES[e.type];
+  L.push("BEGIN:VEVENT",`UID:${e.iso}-${e.type}@calendario-corporativo-2027`,"DTSTAMP:20261217T000000Z",
+   "DTSTART;VALUE=DATE:"+day(new Date(Date.UTC(YEAR,e.m,e.d))),
+   "DTEND;VALUE=DATE:"+day(new Date(Date.UTC(YEAR,e.m,e.d+1))),
+   "SUMMARY:"+txt((e.type==="fac"?"Ponto facultativo: ":"Feriado: ")+e.name+(e.type==="bh"?" (BH)":e.type==="ct"?" (Contagem)":"")),
+   "DESCRIPTION:"+txt(`${t.label}\nMunicípio: ${t.city}\nFundamento: ${e.basis}`),
+   "CATEGORIES:"+txt(t.legend),"TRANSP:TRANSPARENT","END:VEVENT");
+ });
+ if(state.showVac)VAC.forEach((p,i)=>L.push("BEGIN:VEVENT",`UID:ferias-${i+1}-${YEAR}@calendario-corporativo-2027`,"DTSTAMP:20261217T000000Z",
+  "DTSTART;VALUE=DATE:"+day(new Date(p.start)),"DTEND;VALUE=DATE:"+day(new Date(p.back)),
+  "SUMMARY:"+txt("Férias - "+p.name),"DESCRIPTION:"+txt(`${p.days} dias corridos. Retorno ao trabalho em ${full(p.ret)}.`),"CATEGORIES:Férias","TRANSP:OPAQUE","END:VEVENT"));
+ L.push("END:VCALENDAR");
+ return L.map(fold).join("\r\n")+"\r\n";
+}
+
+/* ---------- Ações ---------- */
+let toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,7000)}
+const hosted=typeof window.claude?.use==="function";
+const downloads=hosted?window.claude.use("downloads"):null;
+async function save(ext,data,mime){
+ const filename=`calendario_2027_${{all:"todos",bh:"belo_horizonte",ct:"contagem",nac:"nacionais",fac:"facultativos"}[state.filter]}.${ext}`;
+ if(hosted){
+  const api=await downloads;
+  if(!api){toast("Exportação indisponível nesta visualização. Use o arquivo HTML no navegador.");return false}
+  try{await api.save({filename,data});return true}
+  catch(err){toast(err?.code==="declined"?"Download cancelado.":"Não foi possível salvar o arquivo agora. Tente novamente.");return false}
+ }
+ const a=el("a");a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:mime}));a.download=filename;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ return true;
+}
+$("bPdf").onclick=()=>save("pdf",pdfBytes(),"application/pdf");
+$("bIcs").onclick=()=>save("ics",icsText(),"text/calendar;charset=utf-8");
+$("bPng").onclick=async()=>{try{await save("png",await pngBlob(),"image/png")}catch{toast("Não foi possível gerar o PNG neste dispositivo. Use o PDF.")}};
+$("bPrint").onclick=async()=>{
+ if(!hosted){window.print();return}
+ /* A página publicada não pode abrir a janela de impressão: entrega o PDF A3 */
+ toast("Nesta página publicada a impressão é feita pelo PDF A3: salve o arquivo, abra-o e imprima em A3 paisagem.");
+ await save("pdf",pdfBytes(),"application/pdf");
+};
+
+for(const[k,label]of Object.entries(FILTERS)){
+ const b=el("button",null,label);b.type="button";b.dataset.f=k;
+ b.onclick=()=>{state.filter=k;state.hl=null;render()};$("filters").append(b);
+}
+for(const[k,t]of[...Object.entries(TYPES),["we",WEEKEND],["vac",VACATION]]){
+ const b=el("button");b.type="button";b.dataset.t=k;b.title="Destacar no calendário";
+ b.append(swatch(t.edge||t.color),el("span",null,t.legend));
+ b.onclick=()=>{state.hl=state.hl===k?null:k;render()};$("legend").append(b);
+}
+$("showFac").onchange=e=>{state.showFac=e.target.checked;render()};
+$("showVac").onchange=e=>{state.showVac=e.target.checked;state.hl=null;render()};
+$("dClose").onclick=()=>$("dlg").close();
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+$("sName").oninput=e=>{state.sim.name=e.target.value;saveSim();render()};
+$("sCity").onchange=e=>{state.sim.city=e.target.value;saveSim();render()};
+[0,1].forEach(i=>{
+ $("s"+i).onchange=e=>{state.sim.p[i].start=e.target.value;state.showVac=true;saveSim();render()};
+ $("n"+i).onchange=e=>{state.sim.p[i].days=e.target.value;state.showVac=true;saveSim();render()};
+});
+$("bClear").onclick=()=>{state.sim=blankSim();saveSim();render()};
+$("bMail").onclick=()=>{if(!VAC.length){toast("Informe o início de pelo menos um período.");return}$("mail").hidden=false;fillMail();$("mail").scrollIntoView({block:"nearest"})};
+$("bCopy").onclick=async()=>{
+ try{await navigator.clipboard.writeText(`Assunto: ${$("mSubj").value}\n\n${$("mBody").value}`);toast("E-mail copiado. Cole no Outlook ou Gmail.")}
+ catch{$("mBody").select();toast("Não foi possível copiar automaticamente. O texto está selecionado: use Ctrl+C.")}
+};
+const boot=data=>{
+ Object.assign(state,data||{});
+ if(!state.sim){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(SIM_KEY))}catch{}
+  state.sim=saved&&Array.isArray(saved.p)&&saved.p.length===2?saved:structuredClone(DEFAULT_SIM);
+ }
+ render();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
